@@ -1,0 +1,22 @@
+{
+  "id": "lostcode",
+  "title": "Lost Code",
+  "description": "Look up archived repository visits, branches and tags.",
+  "category": "media",
+  "tags": [
+    "source",
+    "software",
+    "heritage",
+    "repositories",
+    "git"
+  ],
+  "icon": "file-code-2",
+  "url": "/lostcode/",
+  "source": "https://github.com/jsdyer/lostcode",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "live",
+    "detail": "Software Heritage supplies archived origins, crawl visits and branches for each lookup."
+  }
+}
