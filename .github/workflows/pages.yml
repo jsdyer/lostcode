@@ -3,6 +3,8 @@ name: Build and publish to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '37 10 * * 2'
   workflow_dispatch:
 
 permissions:
@@ -16,11 +18,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v6
         with:
-          persist-credentials: false
+          persist-credentials: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
       - uses: actions/configure-pages@v5
+      - name: Refresh federal repository observations
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/federal.py
+      - name: Test repository identities and collection
+        run: python3 -m unittest discover -s tests -v
       - name: Build the static application
         run: |
           if test -f requirements.txt; then
@@ -30,11 +41,22 @@ jobs:
           fi
           python3 scripts/build.py
           test -s dist/index.html
+      - name: Save checked source edition
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          git add data/federal.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh the federal repository collection'
+            git push origin HEAD:main
+          fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -1,14 +1,17 @@
 {
   "id": "lostcode",
   "title": "Lost Code",
-  "description": "Look up archived repository visits, branches and tags.",
+  "description": "Find software archive visits and track Canadian federal open-source repository URLs, IDs and archive flags.",
   "category": "media",
   "tags": [
     "source",
     "software",
     "heritage",
     "repositories",
-    "git"
+    "git",
+    "Canada",
+    "open source",
+    "federal repositories"
   ],
   "icon": "file-code-2",
   "url": "/lostcode/",
@@ -16,7 +19,30 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "live",
-    "detail": "Software Heritage supplies archived origins, crawl visits and branches for each lookup."
-  }
+    "mode": "mixed",
+    "detail": "Software Heritage supplies live archive lookups. A weekly collection matches five federal departments’ Open Resource Exchange listings with GitHub public repository records.",
+    "cadence": "Weekly",
+    "probes": [
+      {
+        "url": "https://coolcode.ca/lostcode/data/federal-status.json",
+        "path": [
+          "checked_at"
+        ],
+        "label": "Federal repository collection checked",
+        "precision": "minute",
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "repositories"
+        }
+      }
+    ]
+  },
+  "use_cases": [
+    {
+      "title": "Canadian federal open-source repositories and archive histories",
+      "path": "federal-repositories/"
+    }
+  ]
 }
