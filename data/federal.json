@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T09:02:58Z",
+  "checked_at": "2026-12-02T09:38:12Z",
   "records": [
     {
       "department": "eccc",
@@ -10,7 +10,7 @@
       "provider_id": 255721929,
       "current_url": "https://github.com/ECCC-MSC/libecbufr",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -22,7 +22,7 @@
       "provider_id": 218356057,
       "current_url": "https://github.com/ramp4-pcar4/ramp4-pcar4",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -34,7 +34,7 @@
       "provider_id": 362546823,
       "current_url": "https://github.com/ramp4-pcar4/storylines",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -46,7 +46,7 @@
       "provider_id": 355310312,
       "current_url": "https://github.com/gc-da11yn/gc-da11yn.github.io",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -58,7 +58,7 @@
       "provider_id": 161346297,
       "current_url": "https://github.com/canada-ca/architecture",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -70,7 +70,7 @@
       "provider_id": 123377553,
       "current_url": "https://github.com/MetPX/sarracenia",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -82,7 +82,7 @@
       "provider_id": 82692853,
       "current_url": "https://github.com/drupalwxt/wxt",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -94,7 +94,7 @@
       "provider_id": 169142326,
       "current_url": "https://github.com/CSBP-CPSE/LODE-ECDO",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -106,7 +106,7 @@
       "provider_id": 117347551,
       "current_url": "https://github.com/CSBP-CPSE/OpenTabulate",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -118,7 +118,7 @@
       "provider_id": 987083625,
       "current_url": "https://github.com/StatCan/volume-cleaner",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -130,7 +130,7 @@
       "provider_id": 176580548,
       "current_url": "https://github.com/canada-ca/aia-eia-js",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -142,7 +142,7 @@
       "provider_id": 87961821,
       "current_url": "https://github.com/cds-snc/digital-canada-ca",
       "archived": true,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -154,7 +154,7 @@
       "provider_id": 9396011,
       "current_url": "https://github.com/ckan/ckanapi",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -166,7 +166,7 @@
       "provider_id": 7136430,
       "current_url": "https://github.com/open-data/ckanext-canada",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -178,7 +178,7 @@
       "provider_id": 126879398,
       "current_url": "https://github.com/open-data/ckanext-cloudstorage",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -190,7 +190,7 @@
       "provider_id": 23631344,
       "current_url": "https://github.com/ckan/ckanext-fluent",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -202,7 +202,7 @@
       "provider_id": 12762372,
       "current_url": "https://github.com/ckan/ckanext-scheming",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": [
         "https://github.com/open-data/ckanext-scheming"
       ]
@@ -216,7 +216,7 @@
       "provider_id": 198233776,
       "current_url": "https://github.com/TBS-EACPD/infobase",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -228,7 +228,7 @@
       "provider_id": 22766545,
       "current_url": "https://github.com/gctools-outilsgc/gcconnex",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -240,7 +240,7 @@
       "provider_id": 194884758,
       "current_url": "https://github.com/cds-snc/notification-api",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -252,7 +252,7 @@
       "provider_id": 114651077,
       "current_url": "https://github.com/canada-ca/ore-ero",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -264,7 +264,7 @@
       "provider_id": 116832024,
       "current_url": "https://github.com/GCTC-NTGC/TalentCloud",
       "archived": true,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -276,7 +276,7 @@
       "provider_id": 4297273,
       "current_url": "https://github.com/wet-boew/wet-boew",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -288,7 +288,7 @@
       "provider_id": 154680626,
       "current_url": "https://github.com/tc-ca/alexa-gc-recalls",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     },
     {
@@ -300,7 +300,7 @@
       "provider_id": 153660102,
       "current_url": "https://github.com/tc-ca/Reference-Centre",
       "archived": false,
-      "last_public": "2026-12-02T09:02:58Z",
+      "last_public": "2026-12-02T09:38:12Z",
       "previous_urls": []
     }
   ]
