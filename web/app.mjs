@@ -130,15 +130,25 @@ function renderVisits() {
   if (!visits.length) {
     visitsList.append(element("li", "No archive visits were returned for this origin.", "record"));
   }
+  const first = new Map();
+  const linked = visits.filter(row => validHash(row.snapshot));
+  const distinct = new Set(linked.map(row => row.snapshot)).size;
+  get("visit-summary").textContent = visits.length
+    ? linked.length + " of these " + visits.length + " visits link to " + distinct + " distinct snapshot" + (distinct === 1 ? "." : "s.") +
+      (linked.length > distinct ? " A repeated ID means the archive points to the same saved copy." : "")
+    : "";
   for (const row of visits) {
     const card = element("li", undefined, "record");
     const heading = element("h3", displayDate(row.date));
     const details = element("p", "Visit " + row.visit + " · " + (row.type || "Unknown loader") + " · " + (row.status || "Status unavailable"));
     card.append(heading, details);
     if (validHash(row.snapshot)) {
+      if (first.has(row.snapshot)) {
+        card.append(element("p", "Same snapshot as visit " + first.get(row.snapshot), "badge"));
+      } else first.set(row.snapshot, row.visit);
       card.append(element("p", "swh:1:snp:" + row.snapshot, "mono fine"));
       const actions = element("div", undefined, "actions");
-      actions.append(button("Inspect snapshot", () => showSnapshot(row.snapshot)), link("Browse snapshot ↗", archiveObject("snapshot", row.snapshot)));
+      actions.append(button("Inspect snapshot", () => { showSnapshot(row.snapshot); get("snapshot-heading").focus(); get("snapshot-heading").scrollIntoView({block:"start"}); }), link("Browse snapshot ↗", archiveObject("snapshot", row.snapshot)));
       card.append(actions);
     } else card.append(element("p", "This visit lists no snapshot.", "fine"));
     visitsList.append(card);
@@ -210,6 +220,12 @@ async function loadOlder() {
   } finally { older.disabled = false; }
 }
 
+function linkBack() {
+  const back = element("a", "Back to archive visits");
+  back.href = "#visit-heading";
+  return back;
+}
+
 async function showSnapshot(id, from = "") {
   snapshotsRun?.abort();
   const run = new AbortController();
@@ -223,9 +239,10 @@ async function showSnapshot(id, from = "") {
     const snapshot = await json(api + "snapshot/" + id + "/?" + params, run.signal);
     if (snapshotsRun !== run) return;
     const branches = Object.entries(snapshot.branches ?? {});
-    inspector.replaceChildren(element("p", "swh:1:snp:" + id, "mono"), top);
+    inspector.replaceChildren(element("p", "swh:1:snp:" + id, "mono"), top,
+      element("p", "A name under refs/heads is a branch. Names under refs/tags often mark releases. Follow a target to open its record.", "fine"));
     if (!branches.length) {
-      inspector.append(element("p", "No references were returned for this snapshot."));
+      inspector.append(element("p", "No references were returned for this snapshot."), linkBack());
       return;
     }
     const table = element("table", undefined, "branch-table");
@@ -256,10 +273,10 @@ async function showSnapshot(id, from = "") {
     if (typeof snapshot.next_branch === "string" && snapshot.next_branch !== from) {
       pagination.append(button("More references", () => showSnapshot(id, snapshot.next_branch)));
     }
-    inspector.append(pagination);
+    inspector.append(pagination, linkBack());
   } catch (error) {
     if (snapshotsRun !== run || run.signal.aborted) return;
-    inspector.replaceChildren(element("p", errorText(error), "snapshot-error"), top);
+    inspector.replaceChildren(element("p", errorText(error), "snapshot-error"), top, linkBack());
   }
 }
 

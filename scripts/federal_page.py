@@ -5,6 +5,7 @@ from urllib.parse import quote
 from xml.etree import ElementTree as ET
 
 from federal import DEPARTMENTS, github_path
+from history import PAIRS
 
 BASE = 'https://coolcode.ca/lostcode/'
 
@@ -87,6 +88,6 @@ def build_collection(root, dist):
     (directory/'federal.json').write_text(json.dumps(data, ensure_ascii=False) + '\n')
     (directory/'federal-status.json').write_text(json.dumps({'checked_at':data['checked_at'], 'count':len(rows)}) + '\n')
     sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-    for url in [BASE, BASE+'federal-repositories/']:
+    for url in [BASE, BASE+'federal-repositories/', BASE+'time-machine/', *(BASE+'time-machine/'+s+'/' for s in PAIRS)]:
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url
     ET.ElementTree(sitemap).write(dist/'sitemap.xml', encoding='utf-8', xml_declaration=True)

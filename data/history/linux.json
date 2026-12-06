@@ -1,0 +1,16 @@
+[
+["calibrate.c",1854,8756,"different"],
+["do_mounts.c",9271,15910,"different"],
+["do_mounts.h",1760,908,"different"],
+["do_mounts_devfs.c",2862,null,"left"],
+["do_mounts_initrd.c",3012,3964,"different"],
+["do_mounts_md.c",7787,null,"left"],
+["do_mounts_rd.c",10252,7885,"different"],
+["init_task.c",null,6283,"right"],
+["initramfs.c",10186,17579,"different"],
+["Kconfig",17829,63757,"different"],
+["main.c",16745,40846,"different"],
+["Makefile",895,1178,"different"],
+["noinitramfs.c",null,862,"right"],
+["version.c",748,1593,"different"]
+]

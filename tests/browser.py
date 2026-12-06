@@ -50,6 +50,53 @@ def main():
                             assert collection.first.get_by_role('link', name='Look up archive visits').get_attribute('href').startswith('../#origin=')
                             assert collection.first.get_by_role('link', name='Federal catalogue record').get_attribute('href').startswith('https://github.com/canada-ca/ore-ero/')
                         assert not errors, errors
+                        page.goto(base+'time-machine/apollo/')
+                        assert page.locator('.picks a').count() >= 3
+                        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                        if js:
+                            page.locator('#explorer').wait_for()
+                            page.locator('.legend a.different').click()
+                            assert '51 matching paths' in page.locator('#count').inner_text()
+                            page.locator('#next').click()
+                            assert '25–48' in page.locator('#count').inner_text()
+                            page.reload()
+                            page.locator('#explorer').wait_for()
+                            assert '25–48' in page.locator('#count').inner_text()
+                            page.locator('#name').fill('alarm_and_abort')
+                            assert page.locator('.file-row').count() == 1
+                            assert '/Luminary099/ALARM_AND_ABORT.agc' in page.locator('.file-row a').last.get_attribute('href')
+                            page.locator('#name').fill('no match')
+                            assert page.locator('#count').inner_text().startswith('No files')
+                            page.locator('#clear').click()
+                            assert '126 matching paths' in page.locator('#count').inner_text()
+                            page.goto(base+'time-machine/dos/?q=donkey#files')
+                            page.locator('#explorer').wait_for()
+                            assert page.locator('.file-row a').count() == 1
+                            assert '3,584 bytes' in page.locator('.file-row').inner_text()
+                            page.goto(base+'time-machine/python/?show=same#files')
+                            page.locator('#explorer').wait_for()
+                            assert '96 matching paths' in page.locator('#count').inner_text()
+                            origin = 'https://github.com/torvalds/linux'
+                            def fake(route):
+                                path = route.request.url
+                                if '/visits/' in path:
+                                    payload = [dict(visit=3,snapshot='a'*40),dict(visit=2,snapshot='a'*40),dict(visit=1)]
+                                elif '/snapshot/' in path:
+                                    payload = dict(branches={'refs/heads/main':dict(target_type='revision',target='b'*40)})
+                                else:
+                                    payload = dict(url=origin)
+                                route.fulfill(json=payload,headers={'access-control-allow-origin':'*'})
+                            page.route('https://archive.softwareheritage.org/**', fake)
+                            page.goto(base)
+                            page.locator('[data-query="'+origin+'"]').click()
+                            page.locator('#results').wait_for()
+                            assert '2 of these 3 visits link to 1 distinct snapshot' in page.locator('#visit-summary').inner_text()
+                            assert 'Same snapshot as visit 3' in page.locator('#visits').inner_text()
+                            page.get_by_role('button',name='Inspect snapshot').first.click()
+                            page.locator('.branch-table').wait_for()
+                        else:
+                            assert page.locator('#fallback a').count()==2
+                        assert not errors, errors
                         context.close()
                     browser.close()
             finally:

@@ -1,7 +1,7 @@
 {
   "id": "lostcode",
   "title": "Lost Code",
-  "description": "Find software archive visits and track Canadian federal open-source repository URLs, IDs and archive flags.",
+  "description": "Compare historic files from Apollo 11, MS-DOS, Git, Linux, WordPress, Python and PHP. Search Software Heritage or trace Canadian federal code.",
   "category": "media",
   "tags": [
     "source",
@@ -11,7 +11,16 @@
     "git",
     "Canada",
     "open source",
-    "federal repositories"
+    "federal repositories",
+    "software time machine",
+    "Apollo 11",
+    "moon landing",
+    "MS-DOS",
+    "DONKEY.BAS",
+    "Linux",
+    "WordPress",
+    "Python",
+    "PHP"
   ],
   "icon": "file-code-2",
   "url": "/lostcode/",
@@ -20,7 +29,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Software Heritage supplies live archive lookups. A weekly collection matches five federal departments’ Open Resource Exchange listings with GitHub public repository records.",
+    "detail": "The time machine compares fixed GitHub file listings. Software Heritage handles live archive searches. A weekly collection checks five federal departments’ Open Resource Exchange listings against GitHub.",
     "cadence": "Weekly",
     "probes": [
       {
@@ -40,6 +49,38 @@
     ]
   },
   "use_cases": [
+    {
+      "title": "Software time machine · Compare historic project files",
+      "path": "time-machine/"
+    },
+    {
+      "title": "Did both Apollo 11 spacecraft run the same software?",
+      "path": "time-machine/apollo/"
+    },
+    {
+      "title": "Was there a donkey game in MS-DOS?",
+      "path": "time-machine/dos/"
+    },
+    {
+      "title": "How small was Git when it started?",
+      "path": "time-machine/git/"
+    },
+    {
+      "title": "What changed when Linux starts up?",
+      "path": "time-machine/linux/"
+    },
+    {
+      "title": "How much did the WordPress login page grow?",
+      "path": "time-machine/wordpress/"
+    },
+    {
+      "title": "Which Python files survived unchanged?",
+      "path": "time-machine/python/"
+    },
+    {
+      "title": "What came with early PHP?",
+      "path": "time-machine/php/"
+    },
     {
       "title": "Canadian federal open-source repositories and archive histories",
       "path": "federal-repositories/"

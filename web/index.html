@@ -3,33 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find archived software projects by name or URL and explore their preserved visits, snapshots, and branches in Software Heritage.">
+  <meta name="description" content="Compare the files in Apollo 11, MS-DOS, early Linux and other historic software. Search Software Heritage or trace Canadian government projects.">
   <meta name="theme-color" content="#17201c">
-  <title>Archived Software Repository Search · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <title>Lost Code · Compare historic software and search code archives</title>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script type="module" src="./app.mjs?v=2"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/lostcode/">
 </head>
 <body>
   <a class="skip" href="#lookup">Skip to repository lookup</a>
-  <header class="masthead"><div class="site"><a class="brand" href="https://coolcode.ca/"><span aria-hidden="true">[cc]</span>CoolCode.ca</a><nav aria-label="Help"><a href="#sources">How the archive works</a></nav></div></header>
+  <header class="masthead"><div class="site"><a class="brand" href="https://coolcode.ca/"><span aria-hidden="true">[cc]</span>CoolCode.ca</a><nav aria-label="Help"><a href="#machine">Time machine</a> · <a href="#sources">Help</a></nav></div></header>
   <section class="hero" aria-labelledby="title"><div class="site">
     <p class="eyebrow">Software preservation</p>
     <h1 id="title">Lost Code</h1>
-    <p>Find an old software project in Software Heritage. Explore preserved snapshots, compare archive visits, and open source trees that may still survive.</p>
+    <p>What did the Apollo 11 computers have in common? How small was the first version of Git? <a style="color:var(--signal)" href="#machine">Explore seven software comparisons</a> or look up a project in the archive.</p>
   </div></section>
   <main class="site" id="lookup">
     <section class="panel" aria-label="Repository lookup">
       <form id="lookup-form" role="search">
         <label for="query">Project name or repository URL</label>
         <div class="search-row"><input type="search" id="query" required maxlength="400" autocomplete="off" spellcheck="false" placeholder="mintchip or https://github.com/torvalds/linux"><button class="primary" type="submit">Look up archive</button></div>
-        <p class="fine">Paste an original URL to open its history. A name or partial path searches the archived repository URLs.</p>
+        <p class="fine">Your search goes to Software Heritage. Use public links without passwords or tokens. A project name matches text in archived addresses.</p>
       </form>
       <div class="preset-bar" aria-label="Example searches"><span>Try</span><button class="pill" type="button" data-query="https://github.com/torvalds/linux">Linux</button><button class="pill" type="button" data-query="https://github.com/php/php-src">PHP source</button><button class="pill" type="button" data-query="https://github.com/id-Software/DOOM">DOOM source</button><button class="pill" type="button" data-query="mintchip">MintChip by name</button></div>
     </section>
     <p><a href="./federal-repositories/">Browse Canadian federal open-source repositories and archive histories</a></p>
-    <p id="status" class="status" role="status" aria-live="polite">An archive visit records what Software Heritage observed at that time.</p>
+    <p id="status" class="status" role="status" aria-live="polite">A visit is one check by the archive. Several checks can find the same copy.</p>
     <section id="results" hidden aria-labelledby="results-title">
       <div class="panel summary">
         <div><p class="eyebrow">Archived origin</p><h2 id="results-title">Repository</h2><p id="origin-url" class="mono fine"></p></div>
@@ -38,11 +38,11 @@
       <div class="columns">
         <section aria-labelledby="visit-heading">
           <div class="results-head"><h2 id="visit-heading">Archive visits</h2><p id="visit-count" class="fine"></p></div>
-          <ol id="visits" class="timeline"></ol>
+          <p id="visit-summary"></p><ol id="visits" class="timeline"></ol>
           <button class="secondary" id="older" type="button" hidden>Load older visits</button>
         </section>
         <section aria-labelledby="snapshot-heading">
-          <h2 id="snapshot-heading">Snapshot inspector</h2>
+          <h2 id="snapshot-heading" tabindex="-1">What did the archive save?</h2>
           <div id="snapshot" class="panel snapshot" role="region" aria-live="polite" aria-label="Snapshot details"></div>
         </section>
       </div>
@@ -52,9 +52,15 @@
       <ul id="match-list" class="match-list"></ul>
     </section>
     <noscript><p class="empty">Turn on JavaScript to run the lookup, or open <a href="https://archive.softwareheritage.org/browse/search/">Software Heritage</a> directly.</p></noscript>
+    <section id="machine" aria-labelledby="machine-title">
+      <p class="eyebrow">Software time machine</p><h2 id="machine-title"><a href="./time-machine/">Open two folders side by side</a></h2>
+      <p>Choose a project to see which files match, search their names and open the originals. These saved comparisons work even when the live archive is busy.</p>
+      <div class="shelf">{{SHELF}}</div>
+      <p class="fine">These examples use specific GitHub copies. A Software Heritage visit may have captured a different version.</p>
+    </section>
     <aside class="panel source" id="sources" aria-labelledby="source-heading">
       <h2 id="source-heading">Reading the archive</h2>
-      <p>Visits are crawl observations. A successful visit can point to a previously seen snapshot; a partial visit may capture fewer references. Archive timestamps and commit dates answer different questions.</p>
+      <p>A snapshot lists the versions the archive found during a visit. A branch points to a line of work and a tag often marks a release. Open a snapshot to follow those links. A partial visit may miss some of them. The date tells you when the archive checked, which can be years after someone wrote the code.</p>
       <p>The lookup sends your search to <a href="https://www.softwareheritage.org/">Software Heritage</a> and reads its live <a href="https://archive.softwareheritage.org/api/1/">public API</a>. Its <a href="https://www.softwareheritage.org/software-heritage-faq/">coverage and collection notes</a> explain why a missing result leaves open the possibility of other copies.</p>
     </aside>
   </main>

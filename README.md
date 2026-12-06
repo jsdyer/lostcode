@@ -1,8 +1,7 @@
 # Lost Code
 
 <!-- coolcode:guide -->
-Search a project name or public repository URL, select an archive visit, and inspect its preserved branches or tags. A visit is an archive observation; missing or partial captures do not establish whether the source survives elsewhere.
-The federal collection shows where each project was listed, where GitHub last observed it, and the repository ID. Open both archive searches if the recorded URLs differ.
+Open the software time machine to compare Apollo 11’s two computers, find a donkey game in MS-DOS or browse Git’s first 11 files. Select a chart label to filter paths, then open either copy. The live lookup marks repeated archive observations with the same snapshot ID. The federal collection follows repository addresses and IDs across five departments.
 <!-- /coolcode:guide -->
 
 Find preserved source-code snapshots by repository URL, project name or partial repository path. Try MintChip by name, or open the archive history of Linux, PHP or DOOM directly. Select a crawl visit to inspect that snapshot's branches and tags. The official archive links open the preserved objects themselves.
@@ -11,11 +10,19 @@ The application runs entirely in the browser and fetches public origin, visit, a
 
 Visits are archive observations, and snapshot dates refer to capture activity. A missing origin or snapshot does not settle whether the code survives elsewhere. Some origins were partially captured, and some archive URLs are recorded under a different spelling or canonical host.
 
+## Software time machine
+
+The [seven comparisons](https://coolcode.ca/lostcode/time-machine/) use fixed revisions. [Apollo 11](https://coolcode.ca/lostcode/time-machine/apollo/) compares two transcribed folders from the same mission. [MS-DOS](https://coolcode.ca/lostcode/time-machine/dos/) compares two sets of preserved materials from Microsoft. Linux covers the kernel init directory only. Git, Python, PHP and WordPress use whole repository trees. Each page links directly to the pinned GitHub folders and files. Queries, filters and page numbers travel with the selection link. Summary counts and featured file links also work without JavaScript.
+
+Run `python3 scripts/history.py` only to reproduce the fixed file inventories. It reads GitHub’s public Git commit and tree endpoints, refuses truncated trees and writes JSON to `data/history/` after every comparison succeeds. Revisions and folder names are in `scripts/history.py`. Review the accompanying questions and counts in `scripts/history_page.py` and tests when changing them. Ordinary builds and the weekly collector use the checked-in inventories. No GitHub or Software Heritage request is needed to browse them.
+
+Each JSON row contains a case-sensitive relative path, the two byte counts (null for absence) and one of left, right, same or different. Git blob IDs identify matching contents at the same path. File permissions are ignored. Blobs include documents, binaries and symlink contents. Submodule links and directory entries are excluded. A move appears at two paths. These listings cannot establish how much behaviour changed or whether a particular file shipped.
+
 ## Build
 
 Run `python3 scripts/build.py` and serve the resulting `dist/` directory over HTTP. For example, run `python3 -m http.server --directory dist 8000`. Site assets use relative paths for GitHub Pages project subdirectories.
 
-The site sends submitted queries and URLs to Software Heritage. Use public repository URLs without credentials or tokens.
+The live archive lookup sends submitted queries and URLs to Software Heritage. The time machine filters saved inventories in the browser. Use public repository URLs without credentials or tokens.
 
 ## Sources
 
