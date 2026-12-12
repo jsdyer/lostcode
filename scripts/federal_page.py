@@ -87,6 +87,9 @@ def build_collection(root, dist):
     directory.mkdir(exist_ok=True)
     (directory/'federal.json').write_text(json.dumps(data, ensure_ascii=False) + '\n')
     (directory/'federal-status.json').write_text(json.dumps({'checked_at':data['checked_at'], 'count':len(rows)}) + '\n')
+    heritage = root / 'data/heritage.json'
+    if heritage.is_file():
+        (directory/'heritage.json').write_bytes(heritage.read_bytes())
     sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for url in [BASE, BASE+'federal-repositories/', BASE+'time-machine/', *(BASE+'time-machine/'+s+'/' for s in PAIRS)]:
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url

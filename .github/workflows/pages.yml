@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '37 10 * * 2'
   workflow_dispatch:
+    inputs:
+      heritage_only:
+        description: Check Software Heritage against the saved federal edition
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,10 +31,15 @@ jobs:
           persist-credentials: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
       - uses: actions/configure-pages@v5
       - name: Refresh federal repository observations
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && !inputs.heritage_only
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/federal.py
+      - name: Check public Software Heritage snapshots
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          SOFTWARE_HERITAGE_TOKEN: ${{ secrets.SOFTWARE_HERITAGE_TOKEN }}
+        run: python3 scripts/heritage.py
       - name: Test repository identities and collection
         run: python3 -m unittest discover -s tests -v
       - name: Build the static application
@@ -44,11 +54,11 @@ jobs:
       - name: Save checked source edition
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: |
-          git add data/federal.json
+          git add data/federal.json data/heritage.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Refresh the federal repository collection'
+            git commit -m 'Record federal repositories and Software Heritage coverage'
             git push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v5
