@@ -1,0 +1,371 @@
+{
+  "checked_at": "2026-12-12T21:24:20Z",
+  "federal_checked_at": "2026-12-08T22:02:05Z",
+  "source": "https://archive.softwareheritage.org/api/1/origin/visit/latest/doc/",
+  "measure": "Federal GitHub listings with a full visit among the latest snapshot results at checked addresses",
+  "total": 25,
+  "matched": 22,
+  "departments": [
+    {
+      "id": "eccc",
+      "name": "Environment and Climate Change Canada",
+      "total": 3,
+      "matched": 2
+    },
+    {
+      "id": "ssc-spc",
+      "name": "Shared Services Canada",
+      "total": 3,
+      "matched": 3
+    },
+    {
+      "id": "statcan",
+      "name": "Statistics Canada",
+      "total": 4,
+      "matched": 3
+    },
+    {
+      "id": "tbs-sct",
+      "name": "Treasury Board of Canada Secretariat",
+      "total": 13,
+      "matched": 12
+    },
+    {
+      "id": "tc",
+      "name": "Transport Canada",
+      "total": 2,
+      "matched": 2
+    }
+  ],
+  "years": [
+    {
+      "year": 2022,
+      "matched": 2
+    },
+    {
+      "year": 2023,
+      "matched": 2
+    },
+    {
+      "year": 2024,
+      "matched": 1
+    },
+    {
+      "year": 2026,
+      "matched": 17
+    }
+  ],
+  "records": [
+    {
+      "department": "eccc",
+      "listed_url": "https://github.com/ECCC-MSC/libecbufr",
+      "origins": [
+        "https://github.com/ECCC-MSC/libecbufr"
+      ],
+      "visit": {
+        "origin": "https://github.com/ECCC-MSC/libecbufr",
+        "snapshot": "06a6cc807771127d97bb21e0014e2a0635585f3a",
+        "status": "full",
+        "date": "2026-01-27T06:04:31Z"
+      }
+    },
+    {
+      "department": "eccc",
+      "listed_url": "https://github.com/ramp4-pcar4/ramp4-pcar4",
+      "origins": [
+        "https://github.com/ramp4-pcar4/ramp4-pcar4"
+      ],
+      "visit": {
+        "origin": "https://github.com/ramp4-pcar4/ramp4-pcar4",
+        "snapshot": "a9958f5d59090ccc59d83e4ee710cda4370ba2b5",
+        "status": "full",
+        "date": "2026-11-28T15:22:41Z"
+      }
+    },
+    {
+      "department": "eccc",
+      "listed_url": "https://github.com/ramp4-pcar4/storylines",
+      "origins": [
+        "https://github.com/ramp4-pcar4/storylines"
+      ],
+      "visit": null
+    },
+    {
+      "department": "ssc-spc",
+      "listed_url": "https://github.com/gc-da11yn/gc-da11yn.github.io",
+      "origins": [
+        "https://github.com/gc-da11yn/gc-da11yn.github.io"
+      ],
+      "visit": {
+        "origin": "https://github.com/gc-da11yn/gc-da11yn.github.io",
+        "snapshot": "ce565aac6d695d3f648d17e5f2911ad13e836e74",
+        "status": "full",
+        "date": "2026-11-28T22:21:30Z"
+      }
+    },
+    {
+      "department": "ssc-spc",
+      "listed_url": "https://github.com/canada-ca/architecture",
+      "origins": [
+        "https://github.com/canada-ca/architecture"
+      ],
+      "visit": {
+        "origin": "https://github.com/canada-ca/architecture",
+        "snapshot": "88bce9c62763f1eac96dae39d4d66c94a0211828",
+        "status": "full",
+        "date": "2026-12-12T18:10:49Z"
+      }
+    },
+    {
+      "department": "ssc-spc",
+      "listed_url": "https://github.com/MetPX/sarracenia",
+      "origins": [
+        "https://github.com/MetPX/sarracenia"
+      ],
+      "visit": {
+        "origin": "https://github.com/MetPX/sarracenia",
+        "snapshot": "be5159d5e67573357deb1277e26db854b7d15b0b",
+        "status": "full",
+        "date": "2026-11-11T04:33:53Z"
+      }
+    },
+    {
+      "department": "statcan",
+      "listed_url": "https://github.com/drupalwxt/wxt",
+      "origins": [
+        "https://github.com/drupalwxt/wxt"
+      ],
+      "visit": {
+        "origin": "https://github.com/drupalwxt/wxt",
+        "snapshot": "0e74918890fd6dae59eaeb7c2dd0854202ebb038",
+        "status": "full",
+        "date": "2026-11-29T01:57:50Z"
+      }
+    },
+    {
+      "department": "statcan",
+      "listed_url": "https://github.com/CSBP-CPSE/LODE-ECDO",
+      "origins": [
+        "https://github.com/CSBP-CPSE/LODE-ECDO"
+      ],
+      "visit": {
+        "origin": "https://github.com/CSBP-CPSE/LODE-ECDO",
+        "snapshot": "bf6efde765ee1cfe35ed51d1c31052f7d693a47f",
+        "status": "full",
+        "date": "2023-07-05T22:52:29Z"
+      }
+    },
+    {
+      "department": "statcan",
+      "listed_url": "https://github.com/CSBP-CPSE/OpenTabulate",
+      "origins": [
+        "https://github.com/CSBP-CPSE/OpenTabulate"
+      ],
+      "visit": {
+        "origin": "https://github.com/CSBP-CPSE/OpenTabulate",
+        "snapshot": "8bf11e8bac64e67cb637d8802258a501f7e0c6bf",
+        "status": "full",
+        "date": "2024-07-01T02:07:40Z"
+      }
+    },
+    {
+      "department": "statcan",
+      "listed_url": "https://github.com/StatCan/volume-cleaner",
+      "origins": [
+        "https://github.com/StatCan/volume-cleaner"
+      ],
+      "visit": null
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/canada-ca/aia-eia-js",
+      "origins": [
+        "https://github.com/canada-ca/aia-eia-js"
+      ],
+      "visit": {
+        "origin": "https://github.com/canada-ca/aia-eia-js",
+        "snapshot": "4cea94f2af8a70e9f2ef5778a77a5b94b7f0d6e1",
+        "status": "full",
+        "date": "2026-11-27T23:23:19Z"
+      }
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/cds-snc/digital-canada-ca",
+      "origins": [
+        "https://github.com/cds-snc/digital-canada-ca"
+      ],
+      "visit": {
+        "origin": "https://github.com/cds-snc/digital-canada-ca",
+        "snapshot": "706b8dcef593d3e7593ed9ebebbafd4c26313a25",
+        "status": "full",
+        "date": "2026-11-27T23:02:36Z"
+      }
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/ckan/ckanapi",
+      "origins": [
+        "https://github.com/ckan/ckanapi"
+      ],
+      "visit": {
+        "origin": "https://github.com/ckan/ckanapi",
+        "snapshot": "e964f77f9de117667d78ba133ce8961e4719aca5",
+        "status": "full",
+        "date": "2026-12-07T14:45:19Z"
+      }
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/open-data/ckanext-canada",
+      "origins": [
+        "https://github.com/open-data/ckanext-canada"
+      ],
+      "visit": {
+        "origin": "https://github.com/open-data/ckanext-canada",
+        "snapshot": "6ad861e4b6c3a33bc1792293389894f9599b236a",
+        "status": "full",
+        "date": "2026-12-03T22:22:08Z"
+      }
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/open-data/ckanext-cloudstorage",
+      "origins": [
+        "https://github.com/open-data/ckanext-cloudstorage"
+      ],
+      "visit": {
+        "origin": "https://github.com/open-data/ckanext-cloudstorage",
+        "snapshot": "295e37209d6bf06e156f214b0837ebcdf75a1671",
+        "status": "full",
+        "date": "2026-11-05T14:44:52Z"
+      }
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/ckan/ckanext-fluent",
+      "origins": [
+        "https://github.com/ckan/ckanext-fluent"
+      ],
+      "visit": {
+        "origin": "https://github.com/ckan/ckanext-fluent",
+        "snapshot": "b1533a4a9c6102f8ee9864e73141f2c4e3485d1a",
+        "status": "full",
+        "date": "2026-12-07T15:14:33Z"
+      }
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/open-data/ckanext-scheming",
+      "origins": [
+        "https://github.com/ckan/ckanext-scheming",
+        "https://github.com/open-data/ckanext-scheming"
+      ],
+      "visit": {
+        "origin": "https://github.com/ckan/ckanext-scheming",
+        "snapshot": "8c5d6e25262dd8727385ecaf35ffec7bd84c2cad",
+        "status": "full",
+        "date": "2026-11-16T13:25:43Z"
+      }
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/TBS-EACPD/infobase",
+      "origins": [
+        "https://github.com/TBS-EACPD/infobase"
+      ],
+      "visit": null
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/gctools-outilsgc/gcconnex",
+      "origins": [
+        "https://github.com/gctools-outilsgc/gcconnex"
+      ],
+      "visit": {
+        "origin": "https://github.com/gctools-outilsgc/gcconnex",
+        "snapshot": "a2d33934906fe85ee740a1a621c6dca445986189",
+        "status": "full",
+        "date": "2026-12-09T09:13:47Z"
+      }
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/cds-snc/notification-api",
+      "origins": [
+        "https://github.com/cds-snc/notification-api"
+      ],
+      "visit": {
+        "origin": "https://github.com/cds-snc/notification-api",
+        "snapshot": "8fcfaef8819cf0c964cd5c6913eb425ea40b6afb",
+        "status": "full",
+        "date": "2026-11-29T16:48:49Z"
+      }
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/canada-ca/ore-ero",
+      "origins": [
+        "https://github.com/canada-ca/ore-ero"
+      ],
+      "visit": {
+        "origin": "https://github.com/canada-ca/ore-ero",
+        "snapshot": "c1c9dc777fa13ad07a20aeadd0759a9c64ee6031",
+        "status": "full",
+        "date": "2026-11-27T23:08:45Z"
+      }
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/GCTC-NTGC/TalentCloud",
+      "origins": [
+        "https://github.com/GCTC-NTGC/TalentCloud"
+      ],
+      "visit": {
+        "origin": "https://github.com/GCTC-NTGC/TalentCloud",
+        "snapshot": "98044bbcaf2b172011747ee7ff90df6b627acd4d",
+        "status": "full",
+        "date": "2022-08-29T17:28:40Z"
+      }
+    },
+    {
+      "department": "tbs-sct",
+      "listed_url": "https://github.com/wet-boew/wet-boew",
+      "origins": [
+        "https://github.com/wet-boew/wet-boew"
+      ],
+      "visit": {
+        "origin": "https://github.com/wet-boew/wet-boew",
+        "snapshot": "cc8056e53c39471b597fd692de50c64a8a064db6",
+        "status": "full",
+        "date": "2026-12-01T20:14:42Z"
+      }
+    },
+    {
+      "department": "tc",
+      "listed_url": "https://github.com/tc-ca/alexa-gc-recalls",
+      "origins": [
+        "https://github.com/tc-ca/alexa-gc-recalls"
+      ],
+      "visit": {
+        "origin": "https://github.com/tc-ca/alexa-gc-recalls",
+        "snapshot": "c5a62ab136c6c577573b335b955f3cc0e746ccdc",
+        "status": "full",
+        "date": "2023-01-10T07:04:52Z"
+      }
+    },
+    {
+      "department": "tc",
+      "listed_url": "https://github.com/tc-ca/Reference-Centre",
+      "origins": [
+        "https://github.com/tc-ca/Reference-Centre"
+      ],
+      "visit": {
+        "origin": "https://github.com/tc-ca/Reference-Centre",
+        "snapshot": "22f012a01050b12d6c13a57c8b343ee669642b05",
+        "status": "full",
+        "date": "2022-12-21T10:28:24Z"
+      }
+    }
+  ]
+}
