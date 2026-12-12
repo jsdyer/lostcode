@@ -31,13 +31,28 @@ def main():
                         errors = []
                         page.on('pageerror', lambda exc: errors.append(str(exc)))
                         page.goto(base)
-                        page.get_by_role('link', name='Browse Canadian federal open-source repositories and archive histories').click()
+                        page.get_by_role('link', name='Canadian archive coverage').click()
                         assert page.locator('h1').inner_text() == 'Canadian federal open-source repositories'
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                         collection = page.locator('.federal-record')
                         assert collection.count() > 0
                         assert page.locator('#filters').is_visible() == js
                         if js:
+                            if page.locator('.coverage-row').count():
+                                assert page.locator('.coverage-row').count()==5
+                                page.locator('.coverage-row[data-dept=tc]').click()
+                                assert page.locator('#filter-dept').input_value()=='tc'
+                                assert 'dept=tc' in page.url
+                                page.locator('#clear-filters').click()
+                                years=page.locator('.visit-years button')
+                                if years.count():
+                                    year=years.first.get_attribute('data-year')
+                                    years.first.click()
+                                    assert page.locator('.federal-record:visible').count()>0
+                                    assert page.locator('.federal-record:visible').evaluate_all('(els)=>els.every(el=>el.dataset.year==="'+year+'")')
+                                    page.reload()
+                                    assert page.locator('#filter-coverage').input_value()=='full'
+                                    page.locator('#clear-filters').click()
                             page.locator('#filter-dept').select_option('statcan')
                             assert all(dept == 'statcan' for dept in page.locator('.federal-record:visible').evaluate_all('(els)=>els.map(e=>e.dataset.dept)'))
                             page.locator('#filter-name').fill('no match <nosuch>')

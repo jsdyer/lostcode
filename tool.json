@@ -29,7 +29,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "The time machine compares fixed GitHub file listings. Software Heritage handles live archive searches. A weekly collection checks five federal departments’ Open Resource Exchange listings against GitHub.",
+    "detail": "Compare historic GitHub files or search Software Heritage live. Each week we check GitHub status and archive snapshots for Open Resource Exchange listings from five Canadian departments.",
     "cadence": "Weekly",
     "probes": [
       {
@@ -45,6 +45,20 @@
           ],
           "unit": "repositories"
         }
+      },
+      {
+        "url": "https://coolcode.ca/lostcode/data/heritage.json",
+        "path": [
+          "checked_at"
+        ],
+        "label": "Software Heritage coverage checked",
+        "precision": "minute",
+        "count_at": {
+          "path": [
+            "matched"
+          ],
+          "unit": "listings with full snapshots"
+        }
       }
     ]
   },
@@ -52,6 +66,10 @@
     {
       "title": "Software time machine · Compare historic project files",
       "path": "time-machine/"
+    },
+    {
+      "title": "Which Canadian federal repositories have a Software Heritage snapshot?",
+      "path": "federal-repositories/"
     },
     {
       "title": "Did both Apollo 11 spacecraft run the same software?",
@@ -80,10 +98,6 @@
     {
       "title": "What came with early PHP?",
       "path": "time-machine/php/"
-    },
-    {
-      "title": "Canadian federal open-source repositories and archive histories",
-      "path": "federal-repositories/"
     }
   ]
 }

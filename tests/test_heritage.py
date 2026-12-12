@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from federal_page import coverage
 from heritage import addresses, collect, read_latest, ServiceError, visit
 
 A = 'https://github.com/one/tools'
@@ -27,6 +28,16 @@ class Heritage(unittest.TestCase):
         self.assertEqual(d['records'][0]['visit']['origin'],A)
         self.assertEqual(d['departments'][0]['matched'],1)
         self.assertEqual(addresses({**rows[0],'listing_state':'different_id'}), [B])
+
+    def test_chart_groups_full_visits_only(self):
+        rows = [{'department':'eccc','listed_url':A}, {'department':'tc','listed_url':B}]
+        d = collect({'records':rows,'checked_at':T}, T, lambda url:result(A) if url == A else None)
+        chart, filters = coverage(d)
+        self.assertIn('1 of 2 listings', chart)
+        self.assertIn('data-dept="eccc"', chart)
+        self.assertIn('2025 · 1', chart)
+        self.assertIn('value="missing"', filters)
+        self.assertNotIn('data-year', coverage(None)[0])
 
     def test_no_false_absence(self):
         with self.assertRaises(ServiceError):

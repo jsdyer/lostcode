@@ -1,12 +1,12 @@
 # Lost Code
 
 <!-- coolcode:guide -->
-Open the software time machine to compare Apollo 11’s two computers, find a donkey game in MS-DOS or browse Git’s first 11 files. Select a chart label to filter paths, then open either copy. The live lookup marks repeated archive observations with the same snapshot ID. The federal collection follows repository addresses and IDs across five departments.
+Open the software time machine to compare Apollo 11’s two computers, find a donkey game in MS-DOS or browse Git’s first 11 files. Select a chart label to filter paths, then open either copy. The live lookup marks repeated archive observations with the same snapshot ID. Open Canadian archive coverage and choose a department or visit year to see which federal projects have a full Software Heritage snapshot. Follow a saved tree link to inspect the actual copy.
 <!-- /coolcode:guide -->
 
 Find preserved source-code snapshots by repository URL, project name or partial repository path. Try MintChip by name, or open the archive history of Linux, PHP or DOOM directly. Select a crawl visit to inspect that snapshot's branches and tags. The official archive links open the preserved objects themselves.
 
-The application runs entirely in the browser and fetches public origin, visit, and snapshot metadata from the Software Heritage API. Name search matches text in archived origin URLs and shows a page of up to eight candidate URLs. The first visit page shows up to 12 results, and additional pages are available up to 120 visits per view. Software Heritage provides the full search and archive views. Snapshot reference pages load when requested.
+The live lookup runs entirely in the browser and fetches public origin, visit, and snapshot metadata from the Software Heritage API. Name search matches text in archived origin URLs and shows a page of up to eight candidate URLs. The first visit page shows up to 12 results, and additional pages are available up to 120 visits per view. Software Heritage provides the full search and archive views. Snapshot reference pages load when requested.
 
 Visits are archive observations, and snapshot dates refer to capture activity. A missing origin or snapshot does not settle whether the code survives elsewhere. Some origins were partially captured, and some archive URLs are recorded under a different spelling or canonical host.
 

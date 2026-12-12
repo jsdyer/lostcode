@@ -6,7 +6,7 @@
   <meta name="description" content="Compare the files in Apollo 11, MS-DOS, early Linux and other historic software. Search Software Heritage or trace Canadian government projects.">
   <meta name="theme-color" content="#17201c">
   <title>Lost Code · Compare historic software and search code archives</title>
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css?v=3">
   <script type="module" src="./app.mjs?v=2"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/lostcode/">
@@ -20,6 +20,7 @@
     <p>What did the Apollo 11 computers have in common? How small was the first version of Git? <a style="color:var(--signal)" href="#machine">Explore seven software comparisons</a> or look up a project in the archive.</p>
   </div></section>
   <main class="site" id="lookup">
+    <nav class="tabs archive-nav" aria-label="Explore Lost Code"><a href="./" aria-current="page">Search the archive</a><a href="./time-machine/">Software time machine</a><a href="./federal-repositories/">Canadian archive coverage</a></nav>
     <section class="panel" aria-label="Repository lookup">
       <form id="lookup-form" role="search">
         <label for="query">Project name or repository URL</label>
@@ -28,7 +29,7 @@
       </form>
       <div class="preset-bar" aria-label="Example searches"><span>Try</span><button class="pill" type="button" data-query="https://github.com/torvalds/linux">Linux</button><button class="pill" type="button" data-query="https://github.com/php/php-src">PHP source</button><button class="pill" type="button" data-query="https://github.com/id-Software/DOOM">DOOM source</button><button class="pill" type="button" data-query="mintchip">MintChip by name</button></div>
     </section>
-    <p><a href="./federal-repositories/">Browse Canadian federal open-source repositories and archive histories</a></p>
+
     <p id="status" class="status" role="status" aria-live="polite">A visit is one check by the archive. Several checks can find the same copy.</p>
     <section id="results" hidden aria-labelledby="results-title">
       <div class="panel summary">

@@ -184,10 +184,11 @@ def build_history(dist):
     (directory/'index.html').write_text(f'''<!doctype html><html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Software time machine · Lost Code</title><meta name="description" content="Compare the original file lists of Apollo 11, MS-DOS, early Git, Linux startup, WordPress, Python and PHP.">
-<link rel="canonical" href="{BASE}time-machine/"><link rel="stylesheet" href="../style.css?v=2">
-<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body>
-<header class="masthead"><div class="site"><a class="brand" href="../">← Lost Code</a><a href="/">CoolCode.ca</a></div></header>
-<main class="site"><h1>Software time machine</h1><p>Pick a project. Compare two saved folders, find files that survived unchanged and open either copy on GitHub.</p><div class="shelf">{shelf('./')}</div></main>
+<link rel="canonical" href="{BASE}time-machine/"><link rel="stylesheet" href="../style.css?v=3">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body class="archive-section">
+<header class="masthead"><div class="site"><a class="brand" href="https://coolcode.ca/"><span aria-hidden="true">[cc]</span>CoolCode.ca</a><nav aria-label="Main"><a href="../">Lost Code</a> · <a href="../#sources">Help</a></nav></div></header>
+<section class="hero"><div class="site"><p class="eyebrow">Lost Code · History</p><h1>Software time machine</h1><p>Pick a project. Compare two saved folders, find files that survived unchanged and open either copy on GitHub.</p></div></section>
+<main class="site"><nav class="tabs archive-nav" aria-label="Explore Lost Code"><a href="../">Search the archive</a><a href="./" aria-current="page">Software time machine</a><a href="../federal-repositories/">Canadian archive coverage</a></nav><div class="shelf">{shelf('./')}</div></main>
 <footer><div class="site"><a href="../">Search Software Heritage</a><a href="../federal-repositories/">Canadian government software</a>
 <a href="/report/?tool=lostcode" referrerpolicy="no-referrer">Report an issue</a></div></footer></body></html>''')
     for slug in PAIRS:

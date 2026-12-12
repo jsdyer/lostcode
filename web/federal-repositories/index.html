@@ -4,26 +4,29 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Canadian federal open-source repositories and archive histories · Lost Code</title>
   <meta name="description" content="Browse five Canadian federal departments’ open-source listings. Compare catalogue URLs, GitHub repository IDs, archived flags and Software Heritage visits.">
-  <link rel="canonical" href="https://coolcode.ca/lostcode/federal-repositories/"><link rel="stylesheet" href="../style.css">
-  <script type="module" src="./filters.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+  <link rel="canonical" href="https://coolcode.ca/lostcode/federal-repositories/"><link rel="stylesheet" href="../style.css?v=3">
+  <script type="module" src="./filters.mjs?v=3"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
-<body><a class="skip" href="#collection">Skip to repository collection</a>
-<header class="masthead"><div class="site"><a class="brand" href="../">Lost Code</a><nav aria-label="Main"><a href="https://coolcode.ca/">CoolCode.ca</a></nav></div></header>
-<section class="hero"><div class="site"><h1>Canadian federal open-source repositories</h1>
-<p>Trace a project from its Open Resource Exchange listing to its public GitHub record and Software Heritage archive visits.</p></div></section>
+<body class="federal archive-section"><a class="skip" href="#collection">Skip to repository collection</a>
+<header class="masthead"><div class="site"><a class="brand" href="https://coolcode.ca/"><span aria-hidden="true">[cc]</span>CoolCode.ca</a><nav aria-label="Main"><a href="../">Lost Code</a> · <a href="#reading">Help</a></nav></div></header>
+<section class="hero"><div class="site"><p class="eyebrow">Lost Code · Canada</p><h1>Canadian federal open-source repositories</h1>
+<p>Which projects have a preserved copy? Compare five departments, then open a snapshot and see what the archive saved.</p></div></section>
 <main class="site" id="collection">
-<div class="panel"><h2>Collection checked {{CHECKED}} (UTC)</h2><p>{{SUMMARY}}</p>
-<p>This collection follows GitHub repository URLs listed by Environment and Climate Change Canada, Shared Services Canada, Statistics Canada, the Treasury Board of Canada Secretariat and Transport Canada. Other departments and hosting services fall outside this selection.</p>
+<nav class="tabs archive-nav" aria-label="Explore Lost Code"><a href="../">Search the archive</a><a href="../time-machine/">Software time machine</a><a href="./" aria-current="page">Canadian archive coverage</a></nav>
+{{COVERAGE}}
+<div class="panel" id="projects"><h2>Explore the listings</h2>
+<p class="fine">GitHub checked {{CHECKED}} (UTC) · {{SUMMARY}}</p>
 <form id="filters" hidden><label>Project name or URL<input type="search" id="filter-name"></label>
 <label>Department<select id="filter-dept"><option value="">All departments</option>{{DEPARTMENTS}}</select></label>
-<label>GitHub status<select id="filter-state"><option value="">All statuses</option>{{STATES}}</select></label></form>
-<p id="count" role="status" hidden></p><a href="../data/federal.json" download>Download repository observations (JSON)</a></div>
+<label>GitHub status<select id="filter-state"><option value="">All statuses</option>{{STATES}}</select></label>{{SNAPSHOT_FILTER}}</form>
+<div class="actions"><p id="count" role="status" hidden></p><button class="pill" id="clear-filters" type="button" hidden>Show all</button></div><a class="fine" href="../data/federal.json" download>Download repository observations (JSON)</a></div>
+<div class="federal-grid">{{CARDS}}</div>
 <section class="panel source"><h2>Following a change of address</h2>
 <p>In the December 2, 2026 check, the Treasury Board listing for <a href="#repo-tbs-sct-12762372">ckanext-scheming</a> pointed to <code>open-data/ckanext-scheming</code>.
 GitHub returned <code>ckan/ckanext-scheming</code> with repository ID 12762372. Try both archive lookup links on the record because Software Heritage groups visits by origin URL.</p>
 <p><a href="#repo-tbs-sct-116832024">TalentCloud</a> returned a public repository with its GitHub archive flag set. You can open the read-only repository, then look for older snapshots separately.</p></section>
-<div class="federal-grid">{{CARDS}}</div>
-<section class="panel source"><h2>Reading the records</h2>
+
+<section class="panel source"><h2 id="reading">Reading the records</h2>
 <p>The <a href="https://code.open.canada.ca/code.json">Open Resource Exchange catalogue</a> supplies each project name, reporting department, listed URL and catalogue metadata date.
 A listing identifies the reporting department. The organization hosting the repository can differ. The <a href="https://code.open.canada.ca/en/open-source-code-schema.html">federal metadata schema</a> describes the fields.</p>
 <p>A weekly check reads the <a href="https://docs.github.com/en/rest/repos/repos#get-a-repository">public GitHub repository record</a>.
