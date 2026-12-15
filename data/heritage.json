@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-12T21:24:20Z",
-  "federal_checked_at": "2026-12-08T22:02:05Z",
+  "checked_at": "2026-12-15T12:49:42Z",
+  "federal_checked_at": "2026-12-15T12:49:33Z",
   "source": "https://archive.softwareheritage.org/api/1/origin/visit/latest/doc/",
   "measure": "Federal GitHub listings with a full visit among the latest snapshot results at checked addresses",
   "total": 25,
@@ -139,7 +139,7 @@
         "origin": "https://github.com/drupalwxt/wxt",
         "snapshot": "0e74918890fd6dae59eaeb7c2dd0854202ebb038",
         "status": "full",
-        "date": "2026-11-29T01:57:50Z"
+        "date": "2026-12-14T23:12:08Z"
       }
     },
     {
