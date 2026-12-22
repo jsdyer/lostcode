@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-16T04:50:51Z",
-  "federal_checked_at": "2026-12-16T04:50:42Z",
+  "checked_at": "2026-12-22T12:44:30Z",
+  "federal_checked_at": "2026-12-22T12:44:22Z",
   "source": "https://archive.softwareheritage.org/api/1/origin/visit/latest/doc/",
   "measure": "Federal GitHub listings with a full visit among the latest snapshot results at checked addresses",
   "total": 25,
@@ -236,9 +236,9 @@
       ],
       "visit": {
         "origin": "https://github.com/open-data/ckanext-cloudstorage",
-        "snapshot": "295e37209d6bf06e156f214b0837ebcdf75a1671",
+        "snapshot": "f47da34dd5e524da5b50314d34dacc19a9b8d41e",
         "status": "full",
-        "date": "2026-11-05T14:44:52Z"
+        "date": "2026-12-20T19:06:58Z"
       }
     },
     {
@@ -286,7 +286,7 @@
         "origin": "https://github.com/gctools-outilsgc/gcconnex",
         "snapshot": "a2d33934906fe85ee740a1a621c6dca445986189",
         "status": "full",
-        "date": "2026-12-09T09:13:47Z"
+        "date": "2026-12-16T22:23:44Z"
       }
     },
     {
@@ -297,9 +297,9 @@
       ],
       "visit": {
         "origin": "https://github.com/cds-snc/notification-api",
-        "snapshot": "8fcfaef8819cf0c964cd5c6913eb425ea40b6afb",
+        "snapshot": "dc2813b0f15c691e7257636041eedaec84a24e2f",
         "status": "full",
-        "date": "2026-11-29T16:48:49Z"
+        "date": "2026-12-17T06:10:06Z"
       }
     },
     {
@@ -310,9 +310,9 @@
       ],
       "visit": {
         "origin": "https://github.com/canada-ca/ore-ero",
-        "snapshot": "c1c9dc777fa13ad07a20aeadd0759a9c64ee6031",
+        "snapshot": "4312abd51712a8f1d2fb1c6c18b2869aa7bae3e0",
         "status": "full",
-        "date": "2026-11-27T23:08:45Z"
+        "date": "2026-12-17T19:43:52Z"
       }
     },
     {
