@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-22T12:44:30Z",
-  "federal_checked_at": "2026-12-22T12:44:22Z",
+  "checked_at": "2026-12-22T17:39:17Z",
+  "federal_checked_at": "2026-12-22T17:39:05Z",
   "source": "https://archive.softwareheritage.org/api/1/origin/visit/latest/doc/",
   "measure": "Federal GitHub listings with a full visit among the latest snapshot results at checked addresses",
   "total": 25,
@@ -310,9 +310,9 @@
       ],
       "visit": {
         "origin": "https://github.com/canada-ca/ore-ero",
-        "snapshot": "4312abd51712a8f1d2fb1c6c18b2869aa7bae3e0",
+        "snapshot": "35a9a03e91a27a91f61925e4a4897d264307c8f4",
         "status": "full",
-        "date": "2026-12-17T19:43:52Z"
+        "date": "2026-12-22T14:17:44Z"
       }
     },
     {
