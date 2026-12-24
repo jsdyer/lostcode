@@ -20,7 +20,10 @@
     "Linux",
     "WordPress",
     "Python",
-    "PHP"
+    "PHP",
+    "Software Heritage",
+    "archive visits",
+    "Git tags"
   ],
   "icon": "file-code-2",
   "url": "/lostcode/",

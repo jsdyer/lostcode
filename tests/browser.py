@@ -16,6 +16,67 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
+def check_comparison(browser,base):
+    for width in (320,1280):
+        page=browser.new_page(viewport={'width':width,'height':900})
+        errors, calls = [], []
+        page.on('pageerror',lambda err:errors.append(str(err)))
+        origin='https://github.com/example/old'
+        def answer(route):
+            path=route.request.url
+            if '/visits/' in path:
+                data=[dict(visit=i,snapshot=key*40,status='full' if i>1 else 'partial',
+                           date=f'2023-01-0{i}T00:00:00Z') for i,key in ((3,'a'),(2,'a'),(1,'b'))]
+            elif '/snapshot/' in path:
+                calls.append(path)
+                key='a' if '/snapshot/'+('a'*40) in path else 'b'
+                if 'refs%2Fheads%2F' in path:
+                    route.fulfill(status=429,json={},headers={'access-control-allow-origin':'*'})
+                    return
+                branches={'HEAD':dict(target_type='alias',target='refs/heads/main'),
+                          'refs/heads/main':dict(target_type='revision',target=key*40),
+                          'refs/tags/v1':dict(target_type='release',target='f'*40)}
+                if key=='a':
+                    branches['refs/heads/'+'x'*90]=None
+                data=dict(id=key*40,branches=branches,next_branch='zz')
+            else:
+                data=dict(url=origin)
+            route.fulfill(json=data,headers={'access-control-allow-origin':'*'})
+        page.route('https://archive.softwareheritage.org/**',answer)
+        page.goto(base+'#origin='+origin)
+        compare=page.get_by_role('button',name='Compare visits')
+        compare.wait_for()
+        assert page.input_value('#visit-a')=='1' and page.input_value('#visit-b')=='3'
+        compare.click()
+        page.wait_for_selector('.ref-pairs')
+        assert page.locator('.ref-pairs li').count()==4
+        assert page.locator('.ref-pairs .changed').count()==1
+        assert 'lacks full status' in page.inner_text('#pair-results')
+        assert 'More references' in page.inner_text('#pair-results')
+        assert 'Unresolved' in page.inner_text('#pair-results')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert len(calls)==2
+        page.select_option('#visit-a','2')
+        compare.click()
+        assert 'Same snapshot ID' in page.inner_text('#pair-results')
+        page.select_option('#visit-a','1')
+        compare.click()
+        page.wait_for_selector('.ref-pairs')
+        assert len(calls)==2
+        page.select_option('#prefix','refs/tags/')
+        compare.click()
+        page.wait_for_selector('.ref-pairs')
+        assert page.locator('.ref-pairs li').count()==1
+        assert page.locator('.ref-pairs a').first.get_attribute('href').endswith('/release/'+('f'*40)+'/')
+        assert len(calls)==4
+        page.select_option('#prefix','refs/heads/')
+        compare.click()
+        page.wait_for_selector('#pair-results [data-error=true]')
+        assert len(calls)==5 and page.locator('#pair-results a').count()==2
+        assert not errors,errors
+        page.close()
+
+
 def main():
     with TemporaryDirectory() as temp:
         shutil.copytree(ROOT/'dist', Path(temp)/'lostcode')
@@ -113,6 +174,7 @@ def main():
                             assert page.locator('#fallback a').count()==2
                         assert not errors, errors
                         context.close()
+                    check_comparison(browser,base)
                     browser.close()
             finally:
                 server.shutdown()

@@ -1,3 +1,4 @@
+import { comparePages, targetKind } from "./visits.mjs";
 import { api, archive, archiveObject, displayDate, looksLikeOrigin, nameEndpoint, nameRows, officialOrigin, originCandidates, originEndpoint, validHash, visitRows } from "./model.mjs";
 
 const get = id => document.getElementById(id);
@@ -70,6 +71,11 @@ function errorText(error) {
 }
 
 function beginLookup(keepMatches) {
+  clearComparison();
+  pages.clear();
+  leftVisit.replaceChildren();
+  rightVisit.replaceChildren();
+  get("prefix").value = "";
   primaryRun?.abort();
   snapshotsRun?.abort();
   primaryRun = new AbortController();
@@ -124,6 +130,118 @@ async function findByName(value) {
   } finally { endLookup(run); }
 }
 
+let pairRun;
+const pages = new Map();
+const leftVisit = get("visit-a"), rightVisit = get("visit-b");
+const pairResults = get("pair-results");
+
+function clearComparison() {
+  pairRun?.abort();
+  pairResults.replaceChildren();
+  get("compare-form").querySelector("button").disabled = false;
+}
+
+function chooseVisits(linked) {
+  get("comparison").hidden = linked.length < 2;
+  const latest = linked[0];
+  const other = linked.find(r => r.snapshot !== latest?.snapshot) || linked[1];
+  for (const [field, fallback] of [[leftVisit,other],[rightVisit,latest]]) {
+    const selected = field.value;
+    field.replaceChildren(...linked.map(row =>
+      new Option("#" + row.visit + " · " + displayDate(row.date) + " · " + (row.status || "unknown"), row.visit)));
+    field.value = linked.some(r => String(r.visit) === selected) ? selected : String(fallback?.visit);
+  }
+}
+
+async function references(id, from, signal) {
+  const key = id + "/" + from;
+  if (pages.has(key)) return pages.get(key);
+  const params = new URLSearchParams({branches_count:"24"});
+  if (from) params.set("branches_from", from);
+  const data = await json(api + "snapshot/" + id + "/?" + params, signal);
+  if (data?.id && data.id !== id) throw new Error("The archive returned a different snapshot.");
+  if (data?.branches && !signal.aborted) {
+    if (pages.size >= 20) pages.delete(pages.keys().next().value);
+    pages.set(key,data);
+  }
+  return data;
+}
+
+function pairTarget(side, branch) {
+  const out = element("div");
+  out.append(element("strong",side + " · "));
+  const kind = targetKind(branch);
+  if (!kind) out.append(branch === undefined ? "Not shown here" : "Unavailable");
+  else if (kind === "alias") out.append("Alias → ",element("code",branch.target));
+  else out.append(link(kind + " " + branch.target.slice(0,12) + " ↗", archiveObject(kind,branch.target)));
+  return out;
+}
+
+async function compareVisits(event) {
+  event.preventDefault();
+  clearComparison();
+  const a = visits.find(row => String(row.visit) === leftVisit.value);
+  const b = visits.find(row => String(row.visit) === rightVisit.value);
+  if (!a || !b || a === b) {
+    pairResults.append(element("p","Choose two different visits.","status"));
+    return;
+  }
+  const prefix = get("prefix").value;
+  const links = element("div",undefined,"actions");
+  for (const [letter,row] of [["A",a],["B",b]]) {
+    links.append(link(letter + " · Visit " + row.visit + " · Snapshot " + row.snapshot.slice(0,12) + " ↗",
+      archiveObject("snapshot", row.snapshot)));
+  }
+  pairResults.append(links);
+  if (a.status !== "full" || b.status !== "full") {
+    pairResults.append(element("p","At least one visit lacks full status. Its capture may be incomplete.","fine"));
+  }
+  const note = element("p","Loading the two reference lists…","status");
+  pairResults.append(note);
+  if (a.snapshot === b.snapshot) {
+    note.textContent = "Same snapshot ID. Both visits point to the same saved references. Changes between checks may still have gone unseen.";
+    return;
+  }
+  const run = new AbortController();
+  pairRun = run;
+  const submit = get("compare-form").querySelector("button");
+  submit.disabled = true;
+  try {
+    const left = await references(a.snapshot,prefix,run.signal);
+    if (run.signal.aborted) return;
+    const right = await references(b.snapshot,prefix,run.signal);
+    if (run.signal.aborted) return;
+    const {rows, changed, same, unresolved} = comparePages(left,right,prefix);
+    note.textContent = rows.length
+      ? rows.length + (rows.length === 1 ? " name shown" : " names shown") + " · " + changed + " different · " + same + " matching · " + unresolved + " unresolved"
+      : "These pages returned no matching reference names. Try all types or open the original snapshots.";
+    if (left.next_branch || right.next_branch) {
+      pairResults.append(element("p","More references exist beyond these pages. Follow the snapshot links above to inspect them.","fine"));
+    }
+    if (!rows.length) return;
+    pairResults.append(element("p","A missing name here does not establish deletion. A change of target alone cannot show which files changed. An alias compares only the name it points to.","fine"));
+    const list = element("ul",undefined,"ref-pairs");
+    for (const row of rows) {
+      const item = element("li",undefined,row.different ? "changed" : "");
+      const label = element("div");
+      label.append(element("code",row.name),element("small",row.different === null ? "Unresolved" : row.different ? "Different target" : "Same target"));
+      item.append(label,pairTarget("A",row.x),pairTarget("B",row.y));
+      list.append(item);
+    }
+    pairResults.append(list);
+  } catch (error) {
+    if (!run.signal.aborted) {
+      note.dataset.error = "true";
+      note.textContent = errorText(error) + " The two original snapshot links are above.";
+    }
+  } finally {
+    if (!run.signal.aborted) submit.disabled = false;
+  }
+}
+
+get("compare-form").addEventListener("submit",compareVisits);
+get("compare-form").addEventListener("change",clearComparison);
+
 function renderVisits() {
   visitsList.replaceChildren();
   get("visit-count").textContent = visits.length ? visits.length + " shown" : "No visits";
@@ -132,6 +250,7 @@ function renderVisits() {
   }
   const first = new Map();
   const linked = visits.filter(row => validHash(row.snapshot));
+  chooseVisits(linked);
   const distinct = new Set(linked.map(row => row.snapshot)).size;
   get("visit-summary").textContent = visits.length
     ? linked.length + " of these " + visits.length + " visits link to " + distinct + " distinct snapshot" + (distinct === 1 ? "." : "s.") +
@@ -234,13 +353,11 @@ async function showSnapshot(id, from = "") {
   const top = element("div", undefined, "actions");
   top.append(link("Open full snapshot ↗", archiveObject("snapshot", id)));
   try {
-    const params = new URLSearchParams({ branches_count: "24" });
-    if (from) params.set("branches_from", from);
-    const snapshot = await json(api + "snapshot/" + id + "/?" + params, run.signal);
+    const snapshot = await references(id, from, run.signal);
     if (snapshotsRun !== run) return;
     const branches = Object.entries(snapshot.branches ?? {});
     inspector.replaceChildren(element("p", "swh:1:snp:" + id, "mono"), top,
-      element("p", "A name under refs/heads is a branch. Names under refs/tags often mark releases. Follow a target to open its record.", "fine"));
+      element("p", "A Git branch can point to a revision. A tag can point to a revision directly or through a release record. An alias points to another reference name.", "fine"));
     if (!branches.length) {
       inspector.append(element("p", "No references were returned for this snapshot."), linkBack());
       return;
@@ -261,7 +378,7 @@ async function showSnapshot(id, from = "") {
       const target = element("td");
       const url = archiveObject(branch?.target_type, branch?.target);
       if (url) target.append(link(branch.target_type + " " + branch.target.slice(0, 12) + " ↗", url));
-      else if (branch?.target_type === "alias") target.append(element("code", branch.target));
+      else if (branch?.target_type === "alias") target.append("Alias → ",element("code", branch.target));
       else target.textContent = "Target unavailable";
       row.append(element("td", name, "mono"), target);
       body.append(row);

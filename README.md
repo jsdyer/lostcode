@@ -1,7 +1,7 @@
 # Lost Code
 
 <!-- coolcode:guide -->
-Open the software time machine to compare Apollo 11’s two computers, find a donkey game in MS-DOS or browse Git’s first 11 files. Select a chart label to filter paths, then open either copy. The live lookup marks repeated archive observations with the same snapshot ID. Open Canadian archive coverage and choose a department or visit year to see which federal projects have a full Software Heritage snapshot. Follow a saved tree link to inspect the actual copy.
+Open the software time machine to compare Apollo 11’s two computers, find a donkey game in MS-DOS or browse Git’s first 11 files. Select a chart label to filter paths, then open either copy. Choose two archive visits and compare Git branches or tags. Follow a changed reference into each saved copy. A repeated snapshot ID means the visits recorded the same references. Open Canadian archive coverage and choose a department or visit year to see which federal projects have a full Software Heritage snapshot. Follow a saved tree link to inspect the actual copy.
 <!-- /coolcode:guide -->
 
 Find preserved source-code snapshots by repository URL, project name or partial repository path. Try MintChip by name, or open the archive history of Linux, PHP or DOOM directly. Select a crawl visit to inspect that snapshot's branches and tags. The official archive links open the preserved objects themselves.
@@ -9,6 +9,14 @@ Find preserved source-code snapshots by repository URL, project name or partial 
 The live lookup runs entirely in the browser and fetches public origin, visit, and snapshot metadata from the Software Heritage API. Name search matches text in archived origin URLs and shows a page of up to eight candidate URLs. The first visit page shows up to 12 results, and additional pages are available up to 120 visits per view. Software Heritage provides the full search and archive views. Snapshot reference pages load when requested.
 
 Visits are archive observations, and snapshot dates refer to capture activity. A missing origin or snapshot does not settle whether the code survives elsewhere. Some origins were partially captured, and some archive URLs are recorded under a different spelling or canonical host.
+
+## Comparing two visits
+
+Choose a public origin with at least two visits linked to snapshots. Select visits A and B, then compare the first page of references, Git branches or Git tags. The controls initially choose a pair of distinct snapshots when possible. Equal snapshot IDs require no further request. Otherwise, each comparison requests at most two [snapshot pages](https://docs.softwareheritage.org/devel/swh-web/uri-scheme-api-snapshot.html) in sequence. The browser reuses up to 20 pages in memory until the next lookup. Nothing is added to the scheduled collector.
+
+Each side requests up to 24 names starting at the selected prefix. Only matching prefixes appear. The table joins exact reference names and compares both target type and target value. An alias compares its referenced name. A changed target alone gives no file count. A partial visit, missing target or page boundary can leave names unresolved. A reference absent from one page cannot establish deletion. See the [Software Heritage data model](https://docs.softwareheritage.org/devel/swh-model/data-model.html) and [origin visit API](https://docs.softwareheritage.org/devel/swh-web/uri-scheme-api-origin.html).
+
+Run `node --test tests/visits.test.mjs` for comparison rules. The browser check exercises repeated and distinct snapshots, partial results, tags, caching and rate limiting with offline fixtures at two screen widths.
 
 ## Software time machine
 

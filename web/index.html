@@ -6,8 +6,8 @@
   <meta name="description" content="Compare the files in Apollo 11, MS-DOS, early Linux and other historic software. Search Software Heritage or trace Canadian government projects.">
   <meta name="theme-color" content="#17201c">
   <title>Lost Code · Compare historic software and search code archives</title>
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./app.mjs?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script type="module" src="./app.mjs?v=3"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/lostcode/">
 </head>
@@ -30,12 +30,28 @@
       <div class="preset-bar" aria-label="Example searches"><span>Try</span><button class="pill" type="button" data-query="https://github.com/torvalds/linux">Linux</button><button class="pill" type="button" data-query="https://github.com/php/php-src">PHP source</button><button class="pill" type="button" data-query="https://github.com/id-Software/DOOM">DOOM source</button><button class="pill" type="button" data-query="mintchip">MintChip by name</button></div>
     </section>
 
-    <p id="status" class="status" role="status" aria-live="polite">A visit is one check by the archive. Several checks can find the same copy.</p>
+    <p id="status" class="status" role="status" aria-live="polite">A visit is one check by the archive. When two visits link to snapshots, choose Compare visits to see where the branch and tag names point.</p>
     <section id="results" hidden aria-labelledby="results-title">
       <div class="panel summary">
         <div><p class="eyebrow">Archived origin</p><h2 id="results-title">Repository</h2><p id="origin-url" class="mono fine"></p></div>
         <div class="actions"><a id="origin-link" class="secondary" target="_blank" rel="noopener noreferrer">Official origin ↗</a><button id="share" class="secondary" type="button">Copy lookup link</button></div>
       </div>
+      <section id="comparison" class="panel" hidden aria-labelledby="compare-heading">
+        <h2 id="compare-heading">What changed between visits?</h2>
+        <p>Compare two checks of this address. Match the exact names of branches or tags and follow their targets into the archive.</p>
+        <form id="compare-form">
+          <label>Visit A<select id="visit-a"></select></label>
+          <label>Visit B<select id="visit-b"></select></label>
+          <label>References<select id="prefix">
+            <option value="">All types</option>
+            <option value="refs/heads/">Git branches</option>
+            <option value="refs/tags/">Git tags</option>
+          </select></label>
+          <button class="primary" type="submit">Compare visits</button>
+        </form>
+        <p class="fine">Loads one page per distinct snapshot, up to 24 names each. Visit dates show when Software Heritage checked the address. They cannot date a commit, release or disappearance.</p>
+        <div id="pair-results" role="region" aria-label="Visit comparison" aria-live="polite"></div>
+      </section>
       <div class="columns">
         <section aria-labelledby="visit-heading">
           <div class="results-head"><h2 id="visit-heading">Archive visits</h2><p id="visit-count" class="fine"></p></div>
@@ -62,6 +78,7 @@
     <aside class="panel source" id="sources" aria-labelledby="source-heading">
       <h2 id="source-heading">Reading the archive</h2>
       <p>A snapshot lists the versions the archive found during a visit. A branch points to a line of work and a tag often marks a release. Open a snapshot to follow those links. A partial visit may miss some of them. The date tells you when the archive checked, which can be years after someone wrote the code.</p>
+      <p>A revision usually corresponds to a commit. A Git tag can point straight to a revision or to a separate release object. An alias such as HEAD points to another name, so its text can stay the same while the branch moves. See the <a href="https://docs.softwareheritage.org/devel/swh-web/uri-scheme-api-snapshot.html">snapshot documentation</a> and <a href="https://docs.softwareheritage.org/devel/swh-model/data-model.html">Software Heritage data model</a>.</p>
       <p>The lookup sends your search to <a href="https://www.softwareheritage.org/">Software Heritage</a> and reads its live <a href="https://archive.softwareheritage.org/api/1/">public API</a>. Its <a href="https://www.softwareheritage.org/software-heritage-faq/">coverage and collection notes</a> explain why a missing result leaves open the possibility of other copies.</p>
     </aside>
   </main>
